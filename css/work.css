@@ -1,0 +1,639 @@
+/* ============================================================
+   work.css — STUDIO GALLERY v3.0
+   ============================================================ */
+
+/* ── VARIABLES ─────────────────────────────────────────────── */
+:root {
+    --accent   : #00f2fe;
+    --accent2  : #4facfe;
+    --glow     : rgba(0, 242, 254, 0.55);
+    --bg       : #070707;
+    --surface  : rgba(255,255,255,0.03);
+    --border   : rgba(255,255,255,0.07);
+    --text     : #fff;
+    --muted    : rgba(255,255,255,0.35);
+
+    --photo-w  : 28vw;
+    --photo-gap: 2.8vw;
+
+    --ease-out : cubic-bezier(0.16, 1, 0.3, 1);
+    --dur      : 0.85s;
+}
+
+/* ── RESET ──────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── BODY ───────────────────────────────────────────────────── */
+body {
+    background : var(--bg);
+    color      : var(--text);
+    font-family: 'Courier New', monospace;
+    overflow   : hidden;
+    cursor     : none;
+}
+
+body::before {
+    content : '';
+    position: fixed; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity  : 0.022;
+    pointer-events: none;
+    z-index  : 9997;
+}
+
+/* ── SCROLLER ───────────────────────────────────────────────── */
+#horizontal-wrapper {
+    display   : flex;
+    height    : 100vh;
+    width     : 100%;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    transition: all 0.5s var(--ease-out);
+}
+#horizontal-wrapper::-webkit-scrollbar { display: none; }
+
+/* ── GALLERY CONTENT ────────────────────────────────────────── */
+#gallery-content {
+    display    : flex;
+    align-items: center;
+    padding    : 0 6vw;
+    height     : 100vh;
+    gap        : 0;
+    transition : padding 0.5s var(--ease-out);
+}
+
+/* ── ALBUM SECTION ──────────────────────────────────────────── */
+.album-section {
+    display        : flex;
+    flex-direction : column;
+    justify-content: center;
+    height         : 100vh;
+    padding        : 0 4vw;
+    margin-right   : 10vw;
+    border-left    : 1px solid var(--border);
+    position       : relative;
+    flex-shrink    : 0;
+    transition     : all 0.5s var(--ease-out);
+}
+
+.album-badge {
+    display    : flex;
+    align-items: center;
+    gap        : 14px;
+    margin-bottom: 3.5vh;
+    padding-left: 2px;
+}
+.badge-num {
+    font-size     : 10px;
+    letter-spacing: 5px;
+    color         : var(--accent);
+    text-shadow   : 0 0 12px var(--glow);
+}
+.badge-sep {
+    width     : 28px;
+    height    : 1px;
+    background: var(--muted);
+}
+.badge-name {
+    font-size     : 10px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color         : rgba(255,255,255,0.5);
+}
+
+/* ── PHOTOS ROW ─────────────────────────────────────────────── */
+.album-photos {
+    display    : flex;
+    align-items: center;
+    gap        : var(--photo-gap);
+    flex-shrink: 0;
+    transition : all 0.5s var(--ease-out);
+}
+
+/* ── PHOTO WRAPPER ──────────────────────────────────────────── */
+.photo-wrapper {
+    position  : relative;
+    flex-shrink: 0;
+    width     : var(--photo-w);
+    transition:
+        transform var(--dur) var(--ease-out),
+        opacity   var(--dur) ease;
+}
+
+/* ── HIỆU ỨNG 4 HƯỚNG ──────────────────────────────────────── */
+.from-left   { opacity: 0; transform: translateX(-90px) scale(0.97); }
+.from-right  { opacity: 0; transform: translateX( 90px) scale(0.97); }
+.from-top    { opacity: 0; transform: translateY(-80px) scale(0.97); }
+.from-bottom { opacity: 0; transform: translateY( 80px) scale(0.97); }
+
+.photo-wrapper.in-view {
+    opacity  : 1 !important;
+    transform: translate(0, 0) scale(1) !important;
+}
+
+.photo-wrapper:nth-child(3n+1) { transition-delay: 0s;    }
+.photo-wrapper:nth-child(3n+2) { transition-delay: 0.13s; }
+.photo-wrapper:nth-child(3n)   { transition-delay: 0.26s; }
+
+/* ── PHOTO FRAME ────────────────────────────────────────────── */
+.photo-frame {
+    position  : relative;
+    overflow  : hidden;
+    width     : 100%;
+    background: #111;
+}
+
+.photo-frame img {
+    width     : 100%;
+    display   : block;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease-out), filter 0.5s ease;
+}
+
+.large  .photo-frame img { height: 58vh; }
+.medium .photo-frame img { height: 44vh; }
+.small  .photo-frame img { height: 30vh; }
+.full   .photo-frame img { height: 68vh; }
+
+.photo-wrapper:hover .photo-frame img {
+    transform: scale(1.06);
+    filter   : brightness(0.85);
+}
+
+.photo-overlay {
+    position  : absolute; inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.88) 0%,
+        rgba(0,0,0,0.25) 45%,
+        transparent      70%
+    );
+    opacity   : 0;
+    transition: opacity 0.4s ease;
+    display   : flex;
+    align-items: flex-end;
+    padding   : 22px 20px;
+}
+.photo-wrapper:hover .photo-overlay { opacity: 1; }
+
+.overlay-body {
+    transform : translateY(14px);
+    transition: transform 0.4s var(--ease-out);
+}
+.photo-wrapper:hover .overlay-body { transform: translateY(0); }
+
+.ov-id {
+    display      : block;
+    font-size    : 10px;
+    letter-spacing: 4px;
+    color        : var(--accent);
+    margin-bottom: 4px;
+}
+.ov-title {
+    display      : block;
+    font-size    : 13px;
+    font-weight  : 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.ov-line {
+    height    : 1px;
+    background: var(--accent);
+    width     : 0;
+    margin-top: 10px;
+    transition: width 0.45s ease 0.08s;
+    box-shadow: 0 0 8px var(--glow);
+}
+.photo-wrapper:hover .ov-line { width: 100%; }
+
+/* ── PHOTO META ─────────────────────────────────────────────── */
+.photo-meta {
+    margin-top    : 12px;
+    display       : flex;
+    flex-direction: column;
+    gap           : 3px;
+    opacity       : 0.28;
+    transition    : opacity 0.35s;
+}
+.photo-wrapper:hover .photo-meta { opacity: 0.75; }
+.meta-id    { font-size: 9px;  letter-spacing: 3px; color: var(--accent); }
+.meta-title { font-size: 12px; letter-spacing: 2px; font-weight: 700; }
+
+/* ── PROGRESS BAR ───────────────────────────────────────────── */
+#progress-track {
+    position  : fixed; bottom: 0; left: 0;
+    width     : 100%; height: 2px;
+    background: rgba(255,255,255,0.04);
+    z-index   : 200;
+}
+#progress-fill {
+    height    : 100%; width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 12px var(--glow), 0 0 4px var(--accent);
+    transition: width 0.08s linear;
+}
+
+/* ── ALBUM COUNTER (top-right) ──────────────────────────────── */
+#album-counter {
+    position     : fixed; top: 36px; right: 44px;
+    display      : flex; flex-direction: column; align-items: flex-end;
+    gap          : 2px; z-index: 200;
+}
+.ac-label {
+    font-size    : 9px;
+    letter-spacing: 5px;
+    color        : var(--muted);
+}
+#ac-num {
+    font-size    : 32px;
+    letter-spacing: 1px;
+    color        : var(--accent);
+    line-height  : 1;
+    text-shadow  : 0 0 20px var(--glow);
+}
+
+/* ── PHOTO INDEX (bottom-right) ─────────────────────────────── */
+#photo-index {
+    position     : fixed; bottom: 26px; right: 44px;
+    font-size    : 10px;
+    letter-spacing: 4px;
+    color        : var(--muted);
+    z-index      : 200;
+}
+
+/* ── SCROLL HINT ────────────────────────────────────────────── */
+#scroll-hint {
+    position  : fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display   : flex; align-items: center; gap: 10px;
+    font-size : 9px; letter-spacing: 5px; color: var(--muted);
+    z-index   : 200;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+#scroll-hint.hidden {
+    opacity   : 0;
+    transform : translateX(-50%) translateY(10px);
+    pointer-events: none;
+}
+.hint-arrow { animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge {
+    0%, 100% { transform: translateX(0); }
+    50%       { transform: translateX(6px); }
+}
+
+/* ── BACK TO ALBUM I ────────────────────────────────────────── */
+#btn-return {
+    position     : fixed; right: 40px; top: 50%;
+    transform    : translateY(-50%) translateX(220px);
+    opacity      : 0;
+    display      : flex; align-items: center; gap: 14px;
+    padding      : 15px 28px;
+    background   : rgba(6, 6, 6, 0.85);
+    border       : 1px solid rgba(0, 242, 254, 0.35);
+    color        : #fff;
+    font-family  : 'Courier New', monospace;
+    font-size    : 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor       : none;
+    backdrop-filter: blur(12px);
+    z-index      : 300;
+    transition   :
+        transform    0.6s var(--ease-out),
+        opacity      0.6s ease,
+        border-color 0.3s,
+        box-shadow   0.3s;
+}
+#btn-return.show {
+    transform: translateY(-50%) translateX(0);
+    opacity  : 1;
+}
+#btn-return:hover {
+    border-color: var(--accent);
+    color       : var(--accent);
+    box-shadow  : 0 0 24px rgba(0,242,254,0.18), inset 0 0 20px rgba(0,242,254,0.05);
+}
+.br-arrow {
+    font-size : 20px;
+    transition: transform 0.3s var(--ease-out);
+    line-height: 1;
+}
+#btn-return:hover .br-arrow { transform: translateX(-6px); }
+
+/* ════════════════════════════════════════════════════════════
+   ── VIEW TOGGLE BUTTON (top-left) ──────────────────────────
+   ════════════════════════════════════════════════════════════ */
+#btn-view-toggle {
+    position      : fixed;
+    top           : 36px;
+    left          : 40px;
+    z-index       : 200;
+    display       : flex;
+    align-items   : center;
+    gap           : 10px;
+    padding       : 10px 18px;
+    background    : rgba(0, 0, 0, 0.55);
+    border        : 1px solid var(--border);
+    color         : var(--muted);
+    font-family   : 'Courier New', monospace;
+    font-size     : 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor        : none;
+    backdrop-filter: blur(10px);
+    transition    :
+        color        0.3s ease,
+        border-color 0.3s ease,
+        box-shadow   0.3s ease,
+        background   0.3s ease;
+}
+
+#btn-view-toggle:hover {
+    color        : var(--accent);
+    border-color : rgba(0, 242, 254, 0.5);
+    box-shadow   : 0 0 20px rgba(0,242,254,0.12), inset 0 0 14px rgba(0,242,254,0.04);
+    background   : rgba(0, 242, 254, 0.04);
+}
+
+/* Trạng thái active (vertical mode) */
+body.vertical-mode #btn-view-toggle {
+    color        : var(--accent);
+    border-color : rgba(0, 242, 254, 0.6);
+    box-shadow   : 0 0 18px rgba(0,242,254,0.2), inset 0 0 12px rgba(0,242,254,0.06);
+    background   : rgba(0, 242, 254, 0.06);
+}
+
+.vt-icon {
+    display    : flex;
+    align-items: center;
+    line-height: 1;
+    color      : inherit;
+    flex-shrink: 0;
+}
+.vt-icon svg { display: block; }
+
+.vt-label {
+    white-space: nowrap;
+    transition : color 0.3s;
+}
+
+/* ════════════════════════════════════════════════════════════
+   ── CONTACT GROUP (right side, below centre) ───────────────
+   ════════════════════════════════════════════════════════════ */
+#contact-group {
+    position       : fixed;
+    right          : 40px;
+    bottom         : 110px;               /* ngay trên vùng trống giữa btn-return */
+    z-index        : 200;
+    display        : flex;
+    flex-direction : column;
+    gap            : 10px;
+}
+
+/* Nút chung - Thêm text-decoration: none !important để diệt gạch chân */
+.contact-btn {
+    display        : flex;
+    align-items    : center;
+    gap            : 10px;
+    padding        : 10px 16px;
+    background     : rgba(0, 0, 0, 0.6);
+    border         : 1px solid var(--border);
+    color          : var(--muted) !important; /* Đảm bảo màu chữ xám, không bị tím */
+    text-decoration: none !important;         /* Tắt gạch chân mặc định của link */
+    font-family    : 'Courier New', monospace;
+    font-size      : 9px;
+    letter-spacing : 3px;
+    text-transform : uppercase;
+    cursor         : none;
+    backdrop-filter: blur(10px);
+    transition     :
+        color        0.3s ease,
+        border-color 0.3s ease,
+        box-shadow   0.3s ease,
+        transform    0.3s var(--ease-out);
+    white-space    : nowrap;
+}
+
+.contact-btn:hover {
+    transform  : translateX(-4px);
+    color      : var(--accent) !important; /* Đổi màu chữ khi hover */
+}
+
+/* Các thuộc tính hover cho từng nút cụ thể (nếu cần đổi viền) */
+#btn-zalo:hover {
+    border-color: rgba(0, 104, 255, 0.5); /* Màu xanh zalo */
+    box-shadow: 0 0 20px rgba(0,104,255,0.15), inset 0 0 14px rgba(0,104,255,0.05);
+}
+
+#btn-message:hover {
+    border-color: rgba(255, 105, 180, 0.5); /* Màu hồng messenger */
+    box-shadow: 0 0 20px rgba(255,105,180,0.15), inset 0 0 14px rgba(255,105,180,0.05);
+}
+
+.cb-icon {
+    display      : flex;
+    align-items  : center;
+    justify-content: center;
+    flex-shrink  : 0;
+    width        : 26px;
+    height       : 26px;
+    line-height  : 1;
+    transition   : filter 0.3s, transform 0.3s;
+}
+
+/* Ảnh icon giống nav */
+/* ✅ MỚI — hiện màu logo ngay, không cần hover */
+.cb-img {
+    width     : 22px;
+    height    : 22px;
+    object-fit: contain;
+    display   : block;
+}
+
+
+.contact-btn:hover .cb-img {
+    filter: brightness(1) invert(0); /* Hiện màu gốc khi hover */
+}
+
+.cb-label { line-height: 1; }
+
+/* ════════════════════════════════════════════════════════════
+   ── VERTICAL MODE ──────────────────────────────────────────
+   ════════════════════════════════════════════════════════════ */
+body.vertical-mode {
+    overflow: hidden;                     /* body vẫn hidden, scroller tự scroll */
+}
+
+body.vertical-mode #horizontal-wrapper {
+    flex-direction: column;
+    overflow-x    : hidden;
+    overflow-y    : auto;
+    height        : 100vh;
+    scroll-behavior: smooth;
+}
+
+body.vertical-mode #gallery-content {
+    flex-direction: column;
+    align-items   : flex-start;
+    height        : auto;
+    min-height    : 100vh;
+    padding       : 80px 6vw 100px;
+    gap           : 0;
+}
+
+body.vertical-mode .album-section {
+    flex-direction : column;
+    height         : auto;
+    width          : 100%;
+    border-left    : none;
+    border-top     : 1px solid var(--border);
+    padding        : 60px 0;
+    margin-right   : 0;
+    margin-bottom  : 40px;
+}
+
+body.vertical-mode .album-photos {
+    flex-wrap  : wrap;
+    align-items: flex-start;
+    gap        : 22px;
+}
+
+/* Trong vertical mode: 3 cột trên desktop */
+body.vertical-mode .photo-wrapper {
+    width     : calc((100% - 44px) / 3);
+    flex-shrink: 0;
+}
+
+body.vertical-mode .large  .photo-frame img,
+body.vertical-mode .medium .photo-frame img,
+body.vertical-mode .small  .photo-frame img,
+body.vertical-mode .full   .photo-frame img {
+    height: 36vw;                         /* đồng đều, tỉ lệ theo vw */
+}
+
+/* Ẩn scroll hint ngang khi vertical */
+body.vertical-mode #scroll-hint .hint-arrow {
+    animation: nudge-v 1.4s ease-in-out infinite;
+}
+@keyframes nudge-v {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(5px); }
+}
+
+/* btn-return trong vertical mode */
+body.vertical-mode #btn-return {
+    top           : auto;
+    bottom        : 80px;
+    right         : 40px;
+    transform     : translateX(200px) !important;
+}
+body.vertical-mode #btn-return.show {
+    transform: translateX(0) !important;
+    opacity  : 1;
+}
+
+/* ── CUSTOM CURSOR ──────────────────────────────────────────── */
+.c-dot, .c-ring {
+    position      : fixed; top: 0; left: 0;
+    border-radius : 50%;
+    pointer-events: none;
+    z-index       : 9999;
+    transform     : translate(-50%, -50%);
+}
+.c-dot {
+    width    : 6px; height: 6px;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--glow);
+    transition: width .2s, height .2s, background .2s;
+}
+.c-ring {
+    width  : 36px; height: 36px;
+    border : 1px solid rgba(0,242,254,0.4);
+    transition:
+        width  .35s var(--ease-out),
+        height .35s var(--ease-out),
+        border-color .3s;
+}
+#studio-cursor.hovered .c-ring { width: 68px; height: 68px; border-color: var(--accent); }
+#studio-cursor.hovered .c-dot  { background: #fff; }
+#studio-cursor.on-btn   .c-ring {
+    width : 56px; height: 56px;
+    border-color: var(--accent);
+    background  : rgba(0,242,254,0.06);
+}
+
+/* ── BACK HOME LINK ─────────────────────────────────────────── */
+.back-home {
+    position      : fixed; bottom: 26px; left: 40px;
+    z-index       : 200;
+    color         : rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-family   : 'Courier New', monospace;
+    font-size     : 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding       : 10px 18px;
+    border        : 1px solid var(--border);
+    background    : rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    transition    : color .3s, border-color .3s;
+}
+.back-home:hover { color: var(--accent); border-color: rgba(0,242,254,0.5); }
+
+/* ── RESPONSIVE (mobile ≤ 1024) ─────────────────────────────── */
+@media (max-width: 1024px) {
+    body { overflow-y: auto; overflow-x: hidden; cursor: auto; }
+
+    #horizontal-wrapper {
+        flex-direction: column;
+        height        : auto;
+        overflow-x    : hidden;
+        overflow-y    : auto;
+    }
+    #gallery-content {
+        flex-direction: column;
+        padding       : 60px 5vw;
+        height        : auto;
+    }
+    .album-section {
+        flex-direction: column;
+        height        : auto;
+        border-left   : none;
+        border-top    : 1px solid var(--border);
+        padding       : 60px 0;
+        margin-right  : 0;
+        width         : 100%;
+    }
+    .album-photos   { flex-wrap: wrap; gap: 20px; }
+    .photo-wrapper  { width: calc(50vw - 30px); }
+    .large  .photo-frame img,
+    .medium .photo-frame img,
+    .small  .photo-frame img,
+    .full   .photo-frame img { height: 35vw; }
+
+    #progress-track,
+    #album-counter,
+    #photo-index,
+    #scroll-hint,
+    #studio-cursor  { display: none; }
+
+    #btn-view-toggle { display: none; }          /* mobile luôn vertical */
+
+    #contact-group {
+        flex-direction: row;
+        bottom        : 80px;
+        right         : 16px;
+        gap           : 8px;
+    }
+    .contact-btn {
+        padding: 10px 12px;
+        font-size: 8px;
+    }
+    .cb-label { display: none; }                 /* chỉ icon trên mobile */
+
+    #btn-return {
+        position : fixed; bottom: 80px; right: 20px; top: auto;
+        transform: translateX(200px) !important;
+        font-size: 9px; padding: 12px 18px;
+    }
+    #btn-return.show { transform: translateX(0) !important; opacity: 1; }
+}

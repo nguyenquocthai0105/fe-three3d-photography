@@ -1,0 +1,222 @@
+/* css/nav.css */
+
+@keyframes slideDownFade {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rainFall {
+    0% { background-position: 10px -50px, 40px -80px, 70px -30px, 100px -60px, 150px -40px, 200px -70px, 250px -20px; }
+    100% { background-position: 10px 56px, 40px 56px, 70px 56px, 100px 56px, 150px 56px, 200px 56px, 250px 56px; }
+}
+
+#top-nav-pill {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    z-index: 100;
+    
+    width: 280px; 
+    height: 56px; 
+    border-radius: 28px; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px; 
+    
+    background-color: #161618;
+    border: 1px solid rgba(0, 242, 254, 0.6); 
+    box-shadow: 
+        0 15px 30px -10px rgba(0, 0, 0, 0.5), 
+        0 0 15px rgba(0, 242, 254, 0.3),        
+        inset 0 0 10px rgba(0, 242, 254, 0.15);  
+    
+    overflow: hidden; 
+    animation: slideDownFade 0.8s ease-out forwards;
+}
+
+#top-nav-pill::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0; 
+    opacity: 0.6;
+    
+    background-image: 
+        linear-gradient(to bottom, transparent, rgba(0, 242, 254, 0.8)),
+        linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.6)),
+        linear-gradient(to bottom, transparent, rgba(0, 242, 254, 0.5)),
+        linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.7)),
+        linear-gradient(to bottom, transparent, rgba(0, 242, 254, 0.9)),
+        linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.4)),
+        linear-gradient(to bottom, transparent, rgba(0, 242, 254, 0.6));
+    
+    background-size: 1px 20px, 2px 15px, 1px 25px, 2px 12px, 1px 18px, 1px 22px, 2px 16px;
+    background-repeat: no-repeat;
+    animation: rainFall 0.8s linear infinite;
+    pointer-events: none; 
+}
+
+/* Đẩy layer lên trên mưa */
+#top-nav-pill .nav-item, 
+#top-nav-pill #magic-line,
+.nav-left-stuff,
+.nav-right-stuff {
+    position: relative;
+    z-index: 1;
+}
+
+#top-nav-pill .nav-item {
+    color: rgba(255, 255, 255, 0.85);
+    font-family: 'Courier New', Courier, monospace, sans-serif;
+    font-size: 17px; 
+    font-weight: bold; 
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(0, 242, 254, 0.5); 
+}
+
+#top-nav-pill .nav-item:hover { 
+    color: #ffffff; 
+    text-shadow: 0 0 10px rgba(0, 242, 254, 1);
+}
+
+/* --- TRƯỢT NGANG --- */
+
+/* Khung bọc Work và Line (trái) */
+.nav-left-stuff {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 125px; 
+    opacity: 1;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.nav-left-stuff .nav-item,
+.nav-left-stuff #magic-line {
+    flex-shrink: 0;
+}
+
+/* Nút Contact ở giữa */
+#nav-contact-btn {
+    white-space: nowrap;
+    margin-left: 7px;
+}
+
+/* Khung bọc Icon Zalo Mess (phải) */
+.nav-right-stuff {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    width: 0; /* Thu nhỏ khi chưa bấm */
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.s-icon {
+    flex-shrink: 0;
+    width: 40px; /* To ra nè (cũ là 30px) */
+    height: 40px; 
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 242, 254, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.s-icon:hover {
+    transform: scale(1.1);
+    border-color: rgba(0, 242, 254, 1);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
+}
+
+.s-icon img {
+    width: 24px; /* Icon bên trong to ra (cũ là 16px) */
+    height: 24px; 
+    object-fit: contain;
+}
+
+/* KHI BẤM VÀO CONTACT */
+#top-nav-pill.show-social .nav-left-stuff {
+    width: 0; 
+    opacity: 0;
+}
+
+#top-nav-pill.show-social .nav-right-stuff {
+    width: 125px; 
+    opacity: 1;
+}
+
+/* --- KHU VỰC LINE Ở GIỮA --- */
+#magic-line {
+    width: 60px; 
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.straight-line {
+    position: absolute;
+    width: 60px; 
+    height: 2px; 
+    background-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+    transition: all 0.4s ease;
+}
+
+.equalizer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px; 
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.equalizer .bar {
+    width: 4px; 
+    height: 20px; 
+    background-color: #00f2fe; 
+    border-radius: 2px;
+    transform-origin: center;
+    filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.8));
+    transform: scaleY(0.2);
+}
+
+#magic-line.active .straight-line {
+    opacity: 0;
+    transform: scaleX(0.5);
+}
+
+#magic-line.active .equalizer {
+    opacity: 1;
+}
+
+@keyframes dance {
+    0%, 100% { transform: scaleY(0.2); }
+    50% { transform: scaleY(1); }
+}
+
+#magic-line.active .equalizer .bar {
+    animation: dance 0.5s ease-in-out infinite;
+}
+
+#magic-line.active .equalizer .bar:nth-child(1) { animation-duration: 0.6s; animation-delay: 0.1s; }
+#magic-line.active .equalizer .bar:nth-child(2) { animation-duration: 0.4s; animation-delay: 0.3s; }
+#magic-line.active .equalizer .bar:nth-child(3) { animation-duration: 0.7s; animation-delay: 0.0s; }
+#magic-line.active .equalizer .bar:nth-child(4) { animation-duration: 0.5s; animation-delay: 0.2s; }
+#magic-line.active .equalizer .bar:nth-child(5) { animation-duration: 0.6s; animation-delay: 0.4s; }

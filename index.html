@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Photography - 3D Spotlight</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/loading.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@latest/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@latest/examples/jsm/"
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/logo.css">
+    
+
+   <style>
+    /* Đổi màu chờ tải trang sang xám be */
+    body { margin: 0; overflow: hidden; background-color: #E2DFDA; }
+    #canvas-3d { width: 100vw; height: 100vh; display: block; }
+</style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        <div class="sk-folding-cube">
+            <div class="sk-cube1 sk-cube"></div>
+            <div class="sk-cube2 sk-cube"></div>
+            <div class="sk-cube4 sk-cube"></div>
+            <div class="sk-cube3 sk-cube"></div>
+        </div>
+    </div>
+
+    <div id="canvas-3d"></div>
+
+    <script type="module" src="js/loading.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* css/logo.css */
+
+#logo-wrap {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 1000;
+    pointer-events: auto;
+    /* Đảm bảo container không chặn click nếu nó rộng */
+    width: auto;
+    height: auto;
+}
+
+#main-logo {
+    /* Giữ kích thước to (70px) */
+    height: 140px; 
+    width: auto;
+    display: block;
+    
+    /* Không viền sáng */
+    filter: none; 
+    
+    /* TRẠNG THÁI MẶC ĐỊNH: Xoay về 0 độ */
+    transform: scale(1) rotate(0deg);
+    
+    /* HIỆU ỨNG CHUYỂN ĐỘNG: Định nghĩa cách xoay và phóng to */
+    /* ease-in-out giúp bắt đầu và kết thúc mượt mà hơn */
+    transition: transform 0.6s ease-in-out; 
+    
+    /* Đặt tâm xoay ở chính giữa ảnh */
+    transform-origin: center; 
+}
+
+/* TRẠNG THÁI KHI HOVER (RÊ CHUỘT VÀO) */
+#logo-wrap:hover #main-logo {
+    /* Phóng to nhẹ và xoay đúng 1 vòng (360 độ) */
+    transform: scale(1.05) rotate(360deg);
+}
+
+/* KHI THẢ HOVER (RÊ CHUỘT RA) */
+/* CSS sẽ tự động sử dụng transition ở `#main-logo` để xoay ngược từ 360deg về 0deg */
