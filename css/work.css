@@ -115,6 +115,7 @@ body::before {
     position  : relative;
     flex-shrink: 0;
     width     : var(--photo-w);
+    will-change: transform;           /* ← BẮT BUỘC: báo browser tạo GPU layer */
     transition:
         transform var(--dur) var(--ease-out),
         opacity   var(--dur) ease;
@@ -135,19 +136,24 @@ body::before {
 .photo-wrapper:nth-child(3n+2) { transition-delay: 0.13s; }
 .photo-wrapper:nth-child(3n)   { transition-delay: 0.26s; }
 
-/* ── PHOTO FRAME ────────────────────────────────────────────── */
+/* ── PHOTO FRAME — GPU compositing ── */
 .photo-frame {
-    position  : relative;
-    overflow  : hidden;
-    width     : 100%;
-    background: #111;
+    position        : relative;
+    overflow        : hidden;
+    width           : 100%;
+    background      : #111;
+    transform       : translateZ(0);  /* ← force GPU layer */
+    backface-visibility: hidden;      /* ← tránh flicker khi animate */
 }
 
+/* ── IMAGE — decode không block UI ── */
 .photo-frame img {
-    width     : 100%;
-    display   : block;
-    object-fit: cover;
-    transition: transform 0.75s var(--ease-out), filter 0.5s ease;
+    width           : 100%;
+    display         : block;
+    object-fit      : cover;
+    backface-visibility: hidden;      /* ← thêm vào */
+    transform       : translateZ(0);  /* ← thêm vào */
+    transition      : transform 0.75s var(--ease-out), filter 0.5s ease;
 }
 
 .large  .photo-frame img { height: 58vh; }
