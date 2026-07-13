@@ -3,18 +3,18 @@
 const SIZES      = ['large', 'medium', 'small', 'full', 'medium', 'large', 'small'];
 const DIRECTIONS = ['from-left', 'from-top', 'from-right', 'from-bottom'];
 
-const generateAlbumData = (count, startId, albumPrefix, albumFolder) => {
+const generateAlbumData = (count, startId, albumPrefix) => {
     return Array.from({ length: count }, (_, i) => ({
         id       : (startId + i).toString().padStart(2, '0'),
         title    : `${albumPrefix} PIECE ${i + 1}`,
-        img      : `assets/images/${albumFolder}/${i + 1}.jpg`,
+        img      : `https://picsum.photos/800/1200?random=${startId + i}`,
         size     : SIZES[i % SIZES.length],
         direction: DIRECTIONS[i % DIRECTIONS.length]
     }));
 };
 
-const ALBUM_1 = generateAlbumData(13, 1,  'DARK', 'Album1');
-const ALBUM_2 = generateAlbumData(11, 14, 'NEON', 'Album2');
+const ALBUM_1 = generateAlbumData(13, 1, 'DARK');
+const ALBUM_2 = generateAlbumData(11, 14, 'NEON');
 
 export function initGallery() {
     const content  = document.getElementById('gallery-content');

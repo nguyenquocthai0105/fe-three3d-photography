@@ -19,9 +19,15 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 // render vào section portfolio
 document.getElementById("portfolio").appendChild(renderer.domElement);
 
+// const textureLoader = new THREE.TextureLoader();
+
+// const personTexture = textureLoader.load("../assets/images/person.png");
+
 const textureLoader = new THREE.TextureLoader();
 
-const personTexture = textureLoader.load("../assets/images/person.png");
+const personTexture = textureLoader.load(
+    "https://threejs.org/examples/textures/uv_grid_opengl.jpg"
+);
 
 const geometry = new THREE.PlaneGeometry(6,6);
 
