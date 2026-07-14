@@ -4,7 +4,7 @@ export function initTopNav() {
     const navHTML = `
         <div id="logo-wrap">
             <a href="/">
-                <img src="assets/images/logo.png" alt="80RK PHOTO Logo" id="main-logo">
+                <img src="assets/images/Logo.png" alt="80RK PHOTO Logo" id="main-logo">
             </a>
         </div>
 
