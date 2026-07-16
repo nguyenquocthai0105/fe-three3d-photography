@@ -121,13 +121,13 @@ export function initGallery() {
     contactGroup.innerHTML = `
         <a href="https://zalo.me/0000000000" target="_blank" rel="noopener" class="contact-btn" id="btn-zalo" aria-label="Liên hệ qua Zalo">
             <span class="cb-icon">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/2048px-Icon_of_Zalo.svg.png" alt="Zalo" class="cb-img">
+                   <img src="assets/icons/Icon_of_Zalo.svg.webp" alt="Zalo">
             </span>
-            <span class="cb-label">ZALO</span>
+            <span class="cb-label">ZALO</span> 
         </a>
         <a href="https://m.me/tenfacebook" target="_blank" rel="noopener" class="contact-btn" id="btn-message" aria-label="Nhắn tin Messenger">
             <span class="cb-icon">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Facebook_Messenger_logo_2020.svg/2048px-Facebook_Messenger_logo_2020.svg.png" alt="Messenger" class="cb-img">
+               <img src="assets/icons/Facebook_Messenger_logo_2025.svg.webp" alt="Messenger">
             </span>
             <span class="cb-label">MESSENGER</span>
         </a>`;

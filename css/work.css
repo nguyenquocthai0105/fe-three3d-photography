@@ -446,14 +446,14 @@ body.vertical-mode #btn-view-toggle {
     transition   : filter 0.3s, transform 0.3s;
 }
 
-/* Ảnh icon giống nav */
-/* ✅ MỚI — hiện màu logo ngay, không cần hover */
-.cb-img {
-    width     : 22px;
-    height    : 22px;
+.s-icon img,
+.cb-icon img {
+    width: 18px;
+    height: 18px;
     object-fit: contain;
-    display   : block;
+    display: block;
 }
+
 
 
 .contact-btn:hover .cb-img {
