@@ -8,9 +8,12 @@ const isLocalhost = Boolean(
 
 export const API_BASE_URL = isLocalhost 
     ? "http://localhost:5000" 
-    : "https://aa-studio-backend.onrender.com"; // URL Render thật từ hình ảnh
+    : "https://aa-studio-backend.onrender.com"; // URL Render thật
 
 export const ENDPOINTS = {
+    // API Sliders (MỚI: Dùng cho Hero Fullscreen Slider)
+    SLIDERS: `${API_BASE_URL}/api/sliders`,
+
     // API Albums (Dùng cho Selected Works)
     ALBUMS: `${API_BASE_URL}/api/albums`,
     ALBUM_DETAIL: (id) => `${API_BASE_URL}/api/albums/${id}`,

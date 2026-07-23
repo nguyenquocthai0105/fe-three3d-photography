@@ -172,3 +172,18 @@
     text-align: center;
 }
 
+/* css/hero.css */
+
+.top-slide-item img {
+    width: 100%;
+    height: 100%;
+    /* Dùng cover nhưng giữ vị trí trọng tâm nét nhất */
+    object-fit: cover;
+    object-position: center center;
+    
+    /* Mẹo khử vỡ nét / mờ do scale trên trình duyệt */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    transform: translateZ(0); /* Bật GPU acceleration giúp render ảnh sắc nét hơn */
+    backface-visibility: hidden;
+}

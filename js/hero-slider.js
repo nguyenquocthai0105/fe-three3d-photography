@@ -1,5 +1,5 @@
 // js/hero-slider.js
-// SECTION 1: Fullscreen Slider - fetch 6 album mới nhất từ Backend và tự chạy slideshow
+// SECTION 1: Fullscreen Slider - fetch danh sách ảnh Slider đã được sắp xếp từ Backend
 
 import { ENDPOINTS } from "./config/api.config.js";
 
@@ -24,16 +24,25 @@ export async function renderHeroSlider(heroContainer) {
 
     heroContainer.appendChild(section);
 
-    // Fetch dữ liệu 6 album mới nhất từ Backend Render
+    // Fetch dữ liệu ảnh Slider từ Backend Render
     try {
-        const response = await fetch(ENDPOINTS.ALBUMS);
-        if (!response.ok) throw new Error("Không thể kết nối Backend Albums");
+        const response = await fetch(ENDPOINTS.SLIDERS);
+        if (!response.ok) throw new Error("Không thể kết nối Backend Sliders");
 
-        const albums = await response.json();
-        const top6Albums = albums.slice(0, 6);
+        const sliders = await response.json();
 
-        if (top6Albums.length > 0) {
-            setupTopSlider(top6Albums);
+        if (Array.isArray(sliders) && sliders.length > 0) {
+            setupTopSlider(sliders);
+        } else {
+            // Mẫu fallback nếu chưa đăng ảnh slider nào trong Admin
+            const slidesWrapper = document.getElementById("hero-slides-wrapper");
+            if (slidesWrapper) {
+                slidesWrapper.innerHTML = `
+                    <div class="top-slide-item active">
+                        <img src="assets/images/placeholder.jpg" alt="Default Hero">
+                    </div>
+                `;
+            }
         }
     } catch (error) {
         console.error("Lỗi tải Top Slider:", error);
@@ -41,7 +50,7 @@ export async function renderHeroSlider(heroContainer) {
 }
 
 // Hàm khởi tạo và chạy Slider độc lập
-function setupTopSlider(albums) {
+function setupTopSlider(sliders) {
     const slidesWrapper = document.getElementById("hero-slides-wrapper");
     const dotsContainer = document.getElementById("hero-slider-dots");
     const prevBtn = document.getElementById("prevSlideBtn");
@@ -49,22 +58,21 @@ function setupTopSlider(albums) {
 
     if (!slidesWrapper) return;
 
-    // Render ảnh đại diện từ các album
-    slidesWrapper.innerHTML = albums.map((album, index) => {
-        const coverImage = (album.images && album.images.length > 0)
-            ? album.images[0]
-            : 'assets/images/placeholder.jpg';
+    // Render từng ảnh slider được tải từ Admin (chuẩn theo order 1 -> 6)
+    slidesWrapper.innerHTML = sliders.map((slide, index) => {
+        const imageUrl = slide.imageUrl || 'assets/images/placeholder.jpg';
+        const title = slide.title || 'Á À Studio';
 
         return `
             <div class="top-slide-item ${index === 0 ? 'active' : ''}">
-                <img src="${coverImage}" alt="${album.name}">
+                <img src="${imageUrl}" alt="${title}">
             </div>
         `;
     }).join("");
 
-    // Render dots
-    if (dotsContainer) {
-        dotsContainer.innerHTML = albums.map((_, index) => `
+    // Render dots chỉ khi có nhiều hơn 1 slide
+    if (dotsContainer && sliders.length > 1) {
+        dotsContainer.innerHTML = sliders.map((_, index) => `
             <button class="dot-item ${index === 0 ? 'active' : ''}" data-index="${index}"></button>
         `).join("");
     }
@@ -74,6 +82,8 @@ function setupTopSlider(albums) {
     const dots = dotsContainer ? dotsContainer.querySelectorAll(".dot-item") : [];
 
     function goToSlide(index) {
+        if (slides.length <= 1) return;
+
         slides[currentIndex].classList.remove("active");
         if (dots[currentIndex]) dots[currentIndex].classList.remove("active");
 
@@ -83,12 +93,17 @@ function setupTopSlider(albums) {
         if (dots[currentIndex]) dots[currentIndex].classList.add("active");
     }
 
-    // Tự động chuyển slide sau 5s
-    let autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+    // Tự động chuyển slide sau 5s (Nếu có > 1 slide)
+    let autoSlideTimer = null;
+    if (slides.length > 1) {
+        autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+    }
 
     function resetTimer() {
-        clearInterval(autoSlideTimer);
-        autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+        if (autoSlideTimer) {
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+        }
     }
 
     // Sự kiện Nút Next/Prev
