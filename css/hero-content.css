@@ -1,0 +1,223 @@
+/* css/hero-content.css - Thiết lập dòng chảy tự nhiên nằm dưới Slider */
+
+/* SECTION CONTAINER MỚI: Đặt position: relative và clearance để không bao giờ bị đè */
+.editorial-content-section {
+    position: relative;
+    z-index: 10;                     /* Đảm bảo nằm nổi trên luồng trang */
+    width: 100%;
+    clear: both;                     /* Tách biệt hoàn toàn khỏi các phần tử phía trên */
+    background-color: #E2DFDA;        /* Màu be Editorial chủ đạo */
+    color: #211E1B;
+    padding: 120px 24px 100px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.editorial-container {
+    max-width: 880px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 1. Meta / Subtitle */
+.editorial-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: rgba(33, 30, 27, 0.05);
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(33, 30, 27, 0.08);
+}
+
+.editorial-meta .meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #211E1B;
+}
+
+.editorial-meta .meta-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* 2. Main Title */
+.editorial-title {
+    margin: 0 0 28px 0;
+    font-family: 'Playfair Display', serif;
+    line-height: 1.15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.editorial-title .title-main {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.editorial-title .title-accent {
+    font-style: italic;
+    font-weight: 400;
+}
+
+.editorial-title .title-sub {
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-top: 4px;
+}
+
+/* 3. Description Bio */
+.editorial-description {
+    max-width: 680px;
+    margin-bottom: 40px;
+}
+
+.editorial-description p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(33, 30, 27, 0.8);
+    font-weight: 400;
+    margin: 0;
+}
+
+/* 4. Dual Buttons */
+.editorial-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 64px;
+}
+
+.btn-editorial {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-editorial.btn-primary {
+    background-color: #211E1B;
+    color: #FFFFFF;
+    border: 1px solid #211E1B;
+}
+
+.btn-editorial.btn-primary:hover {
+    background-color: #000000;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-editorial.btn-secondary {
+    background-color: transparent;
+    color: #211E1B;
+    border: 1px solid #211E1B;
+}
+
+.btn-editorial.btn-secondary:hover {
+    background-color: #211E1B;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+.btn-editorial .btn-arrow {
+    transition: transform 0.3s ease;
+}
+
+.btn-editorial:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* 5. Stats Grid */
+.editorial-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(33, 30, 27, 0.12);
+    width: 100%;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.stat-plus {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    opacity: 0.7;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 32px;
+    background-color: rgba(33, 30, 27, 0.15);
+}
+
+/* Responsive Mobile */
+@media (max-width: 640px) {
+    .editorial-content-section {
+        padding: 80px 16px 60px;
+    }
+    
+    .editorial-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-editorial {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .editorial-stats {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .stat-divider {
+        width: 40px;
+        height: 1px;
+    }
+}

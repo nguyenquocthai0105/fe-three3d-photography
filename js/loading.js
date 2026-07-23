@@ -1,26 +1,16 @@
 // js/loading.js
-import { initScene3D } from "./app3d.js"; 
-import { initTopNav } from "./nav.js";
-import { initMusicPlayer } from "./music.js"; // 1. Import thêm logic nhạc
 
-initScene3D();
-
-window.addEventListener('modelLoaded', () => {
+// Đợi DOM sẵn sàng trước khi ẩn màn hình Loading
+document.addEventListener("DOMContentLoaded", () => {
     const loading = document.getElementById("loadingScreen");
-    
+
     if (loading) {
+        // Hiệu ứng mờ dần (Fade out)
+        loading.style.transition = "opacity 0.8s ease";
         loading.style.opacity = "0";
-        
+
         setTimeout(() => {
             loading.style.display = "none";
-            
-            // 2. Render giao diện Nav (Vẽ viên thuốc)
-            initTopNav();
-
-            // 3. Khởi tạo Logic Nhạc (Vẽ bảng điều khiển & Gắn sự kiện click vào line)
-            // Phải gọi sau initTopNav() thì mới tìm được ID #magic-line trong DOM
-            initMusicPlayer();
-
-        }, 1000);
+        }, 800); // Mờ xong 0.8s thì gỡ khỏi luồng hiển thị
     }
 });
