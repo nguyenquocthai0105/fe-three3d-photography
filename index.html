@@ -3,11 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Photography - 3D Spotlight</title>
+    <title>Personal Photography - Portfolio</title>
 
+    <!-- CSS gốc -->
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/loading.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/hero.css">
 
+    <!-- Importmap -->
     <script type="importmap">
         {
             "imports": {
@@ -17,19 +25,31 @@
         }
     </script>
 
-    <link rel="stylesheet" href="css/nav.css">
-    <link rel="stylesheet" href="css/music.css">
-    <link rel="stylesheet" href="css/logo.css">
-    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body { 
+            margin: 0; 
+            background-color: #E2DFDA; 
+            overflow-x: hidden;
+            overflow-y: auto !important;
+        }
 
-   <style>
-    /* Đổi màu chờ tải trang sang xám be */
-    body { margin: 0; overflow: hidden; background-color: #E2DFDA; }
-    #canvas-3d { width: 100vw; height: 100vh; display: block; }
-</style>
+        .page-section {
+            min-height: 100vh;
+            padding: 120px 5% 60px 5%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
 </head>
 <body>
 
+    <!-- Màn hình Loading -->
     <div id="loadingScreen">
         <div class="sk-folding-cube">
             <div class="sk-cube1 sk-cube"></div>
@@ -39,9 +59,29 @@
         </div>
     </div>
 
-    <div id="canvas-3d"></div>
+    <!-- 1. HERO SECTION -->
+    <!-- 1. HERO SECTION (Tự động render từ js/hero.js) -->
+    <section id="hero" class="hero-editorial">
+        <!-- hero.js sẽ đổ HTML vào đây -->
+    </section>
 
+    <!-- 2. WORKS SECTION -->
+    <section id="works" class="page-section">
+        <h2 style="font-size: 2rem; letter-spacing: 3px; font-weight: 300; margin-bottom: 40px; color: #1a1a1a;">SELECTED WORKS</h2>
+        <div id="gallery-container" class="gallery-grid" style="width: 100%;">
+        </div>
+    </section>
+
+    <!-- 3. CONTACT SECTION -->
+    <section id="contact" class="page-section">
+        <h2 style="font-size: 2rem; letter-spacing: 3px; font-weight: 300; margin-bottom: 20px; color: #1a1a1a;">CONTACT</h2>
+        <a href="mailto:contact@aastudio.com" style="font-size: 1.5rem; color: #1a1a1a; text-decoration: underline; font-weight: 300;">contact@aastudio.com</a>
+    </section>
+
+    <!-- THÊM MUSIC.JS VÀO ĐÂY ĐỂ BẤM VÀO GẠCH NGANG PHÁT NHẠC -->
+    <script type="module" src="js/music.js"></script>
     <script type="module" src="js/loading.js"></script>
+    <script type="module" src="js/main.js"></script>
 
 </body>
 </html>

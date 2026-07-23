@@ -1,55 +1,74 @@
-import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
-export function initGallery(){
+// js/gallery.js
+import { ENDPOINTS } from "./config/api.config.js";
 
-const scene = new THREE.Scene();
+export async function initGallery() {
+    const galleryContainer = document.getElementById("gallery-container");
+    if (!galleryContainer) return;
 
-const camera = new THREE.PerspectiveCamera(
-75,
-window.innerWidth / window.innerHeight,
-0.1,
-1000
-);
+    // Hiển thị trạng thái đang tải dữ liệu
+    galleryContainer.innerHTML = `
+        <div class="gallery-loading" style="grid-column: 1/-1; text-align: center; padding: 60px 0; color: #67615B;">
+            <p style="font-family: 'Montserrat', sans-serif; letter-spacing: 2px; font-size: 0.85rem;">ĐANG TẢI BỘ BỘ BẢN BẢN TÁC PHẨM...</p>
+        </div>
+    `;
 
-camera.position.z = 14;
+    try {
+        const response = await fetch(ENDPOINTS.ALBUMS, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
 
-const renderer = new THREE.WebGLRenderer({antialias:true});
+        if (!response.ok) {
+            throw new Error(`Lỗi kết nối Backend: ${response.status}`);
+        }
 
-renderer.setSize(window.innerWidth, window.innerHeight);
+        const albums = await response.json();
 
-// render vào section portfolio
-document.getElementById("portfolio").appendChild(renderer.domElement);
+        // Kiểm tra nếu chưa có album nào trong DB
+        if (!albums || albums.length === 0) {
+            galleryContainer.innerHTML = `
+                <div class="gallery-empty" style="grid-column: 1/-1; text-align: center; padding: 60px 0; color: #67615B;">
+                    <p style="font-family: 'Quicksand', sans-serif;">Chưa có bộ ảnh nào được cập nhật.</p>
+                </div>
+            `;
+            return;
+        }
 
-// const textureLoader = new THREE.TextureLoader();
+        // Render danh sách Album từ MongoDB
+        const itemsHTML = albums.map(album => {
+            // Lấy ảnh đầu tiên làm Cover Photo cho Album, nếu không có thì lấy placeholder
+            const coverImage = (album.images && album.images.length > 0) 
+                ? album.images[0] 
+                : 'assets/images/placeholder.jpg';
 
-// const personTexture = textureLoader.load("../assets/images/person.png");
+            const photoCountText = album.photosCount || (album.images ? album.images.length : 0);
 
-const textureLoader = new THREE.TextureLoader();
+            return `
+                <div class="gallery-item" data-id="${album._id}">
+                    <img 
+                        src="${coverImage}" 
+                        alt="${album.name}" 
+                        loading="lazy"
+                        onerror="this.src='assets/images/placeholder.jpg';"
+                    >
+                    <div class="gallery-info">
+                        <h3>${album.name}</h3>
+                        <p>${photoCountText} HÌNH ẢNH</p>
+                    </div>
+                </div>
+            `;
+        }).join("");
 
-const personTexture = textureLoader.load(
-    "https://threejs.org/examples/textures/uv_grid_opengl.jpg"
-);
+        galleryContainer.innerHTML = itemsHTML;
 
-const geometry = new THREE.PlaneGeometry(6,6);
-
-const material = new THREE.MeshBasicMaterial({
-map: personTexture,
-transparent:true
-});
-
-const person = new THREE.Mesh(geometry, material);
-
-scene.add(person);
-
-function animate(){
-
-requestAnimationFrame(animate);
-
-person.lookAt(camera.position);
-
-renderer.render(scene, camera);
-
-}
-
-animate();
-
+    } catch (error) {
+        console.error("Lỗi khi kết nối tới Backend Albums:", error);
+        galleryContainer.innerHTML = `
+            <div class="gallery-error" style="grid-column: 1/-1; text-align: center; padding: 40px 0; color: #7C5864;">
+                <p style="font-family: 'Quicksand', sans-serif;">Không thể tải dữ liệu tác phẩm. Vui lòng kiểm tra kết nối Backend.</p>
+            </div>
+        `;
+    }
 }
