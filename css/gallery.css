@@ -126,3 +126,208 @@
 .gallery-info {
     border-radius: 0 !important;
 }
+
+/* ============================================
+   ALBUM DETAIL MODAL — FULLSCREEN LIGHTBOX
+   ============================================ */
+
+.album-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0d0d0c;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.album-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ---------- HEADER ---------- */
+.album-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 28px 40px 16px;
+    flex-shrink: 0;
+}
+
+.album-modal-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.album-modal-title {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: #F1EDE7;
+}
+
+.album-modal-counter {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #8a8580;
+}
+
+.album-modal-counter .current-num {
+    color: #F1EDE7;
+}
+
+.album-modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #C9C4BD;
+    padding: 6px;
+    transition: color 0.25s ease, transform 0.25s ease;
+    flex-shrink: 0;
+}
+
+.album-modal-close:hover {
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+/* ---------- STAGE (main image + nav) ---------- */
+.album-modal-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 0;
+    padding: 0 20px;
+}
+
+.album-modal-img-wrap {
+    max-width: 78vw;
+    max-height: 68vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.album-modal-main-img {
+    max-width: 78vw;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    opacity: 1;
+    transition: opacity 0.18s ease;
+}
+
+.album-modal-main-img.is-fading {
+    opacity: 0;
+}
+
+.album-modal-nav {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #C9C4BD;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+}
+
+.album-modal-nav:hover {
+    color: #0d0d0c;
+    background: #F1EDE7;
+    border-color: #F1EDE7;
+}
+
+/* ---------- FOOTER (thumbnails) ---------- */
+.album-modal-footer {
+    flex-shrink: 0;
+    padding: 20px 0 28px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);
+}
+
+.album-modal-thumbs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 40px;
+    scrollbar-width: none;
+}
+
+.album-modal-thumbs::-webkit-scrollbar {
+    display: none;
+}
+
+.album-thumb-wrap {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0.4;
+    border: 1px solid transparent;
+    transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.album-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.album-thumb-wrap:hover {
+    opacity: 0.75;
+}
+
+.album-thumb-wrap.active {
+    opacity: 1;
+    border-color: #F1EDE7;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .album-modal-header {
+        padding: 20px 20px 12px;
+    }
+    .album-modal-title {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+    .album-modal-stage {
+        gap: 10px;
+        padding: 0 8px;
+    }
+    .album-modal-img-wrap,
+    .album-modal-main-img {
+        max-width: 88vw;
+        max-height: 58vh;
+    }
+    .album-modal-nav {
+        width: 36px;
+        height: 36px;
+    }
+    .album-thumb-wrap {
+        width: 52px;
+        height: 52px;
+    }
+    .album-modal-thumbs {
+        padding: 0 20px;
+    }
+}
